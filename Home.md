@@ -52,3 +52,5 @@ Now the door controller is running so we have to send a USR1 signal to it in ord
  kill -USR1 `cat /tmp/door_controller.pid`
 ```
 
+If all is good, the door should open for around 5 seconds!!!!  Wheeee!!!
+
