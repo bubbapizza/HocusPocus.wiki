@@ -1,6 +1,6 @@
 Here's a page for storing info on the hocuspocus door controller software
 
-From scratch, login as 'debian' user and do this shit:
+From scratch, login as 'debian' user and do this:
 
 ### Installation
 Set up python3 in a virtual environment for the custom Adafruit_BBIO library:
