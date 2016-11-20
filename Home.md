@@ -42,7 +42,7 @@ fix permissions on gpio sysfs so debian user can export gpio pins:
 ### Start service
 Start up Randy's door controller service:
 ```
- cd HocusPocus/hocuspocus
+ cd ~/src/HocusPocus/hocuspocus
  python run.py door.ini
 ```
 
