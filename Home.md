@@ -4,9 +4,11 @@ From scratch, login as 'debian' user and do this shit:
 
 ### Installation
 Set up python3 in a virtual environment for the custom Adafruit_BBIO library:
-` apt-get install build-essentials python3 python3-dev virtualenv`
- `virtualenv -p /usr/bin/python3 py3env`
- `source py3env/bin/activate`
+```
+ apt-get install build-essentials python3 python3-dev virtualenv
+ virtualenv -p /usr/bin/python3 py3env
+ source py3env/bin/activate
+```
 
 Download all the code we need:
 ` mkdir ~/src`
