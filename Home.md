@@ -28,7 +28,7 @@ Add udev rules for gpio pins so debian user can control them:
 ```
  cd ~/src/HocusPocus/udev
  sudo cp 10-abracadabra.rules /etc/udev/rules.d
- udevadm control --reload-rules
+ sudo udevadm control --reload-rules
 ```
 
 fix permissions on gpio sysfs so debian user can export gpio pins:
