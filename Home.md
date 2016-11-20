@@ -48,5 +48,5 @@ Start up Randy's door controller service:
 
 ### Open the door
 Now the door controller is running so we have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'debian', then run the following command to open the door:
-` kill -USR1 `cat /tmp/door_controller.pid`
+` kill -USR1 ``cat /tmp/door_controller.pid```
 
