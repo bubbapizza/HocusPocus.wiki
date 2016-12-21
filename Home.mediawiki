@@ -29,7 +29,7 @@ Add udev rules for gpio pins so the 'hocuspocus' user can control them:
  sudo cp 10-abracadabra.rules /etc/udev/rules.d
  udevadm control --reload-rules
 
-fix permissions on gpio sysfs so hocuspocus user can export gpio pins:
+fix permissions on gpio sysfs so hocuspocus user can export gpio pins.  BIG NOTE: if you reboot the beaglebone YOU MUST FIX THE PERMISSIONS AGAIN!!!
  sudo chgrp hocuspocus /sys/class/gpio
  sudo chmod g+rwx /sys/class/gpio
  sudo chgrp hocuspocus /sys/class/gpio/*export
