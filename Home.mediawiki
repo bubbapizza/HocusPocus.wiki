@@ -17,7 +17,7 @@ Set up a python3 virtual environment for running the HocusPocus service:
  sudo -u hocuspocus virtualenv -p /usr/bin/python3 py3env
 
 
-Install the latest version of the Adafruit_BBIO libarary and the hocuspocus software into the virtual environment:
+Install the latest version of the Adafruit_BBIO libarary and the hocuspocus software using the virtual environment we just created:
  cd /opt/HocusPocus/adafruit-beaglebone-io-python
  sudo -u hocuspocus ../py3env/bin/python setup.py install
  
