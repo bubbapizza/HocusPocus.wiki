@@ -3,7 +3,9 @@ Here's a page for storing info on the hocuspocus door controller software
 From scratch, login as 'debian' user and do this:
 
 ### Installation
+
 Add a hocuspocus user to run the service, download software, configure permissions for hocuspocus user.
+
 ---
  adduser hocuspocus
  sudo apt-get install build-essentials python3 python3-dev virtualenv
