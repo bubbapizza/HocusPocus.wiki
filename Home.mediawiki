@@ -37,10 +37,10 @@ fix permissions on gpio sysfs so hocuspocus user can export gpio pins:
 
 
 === Start service ===
-Start up Randy's door controller service as the 'hocuspocus' user:
+Start up the door controller service as the 'hocuspocus' user:
  sudo -u hocuspocus /opt/HocusPocus/py3env/bin/python /opt/HocusPocus/hocuspocus/run.py door.ini
 
 
 === Open the door ===
-Now the door controller is running so we have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'hocuspocus', then run the following command to open the door:
+Now the door controller is running.  We have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'hocuspocus', then run the following command to open the door:
  kill -USR1 `cat /tmp/door_controller.pid`
