@@ -24,7 +24,7 @@ Install the latest version of the Adafruit_BBIO libarary and the hocuspocus soft
  sudo -u hocuspocus py3env/bin/python setup.py install
 
 
-Add udev rules for gpio pins so debian user can control them:
+Add udev rules for gpio pins so the 'hocuspocus' user can control them:
  cd /opt/HocusPocus/udev 
  sudo cp 10-abracadabra.rules /etc/udev/rules.d
  udevadm control --reload-rules
