@@ -12,7 +12,7 @@ To start off with, we need to create a hocuspocus user to run the service.  Then
  sudo chown -R hocuspocus:hocuspocus /opt/HocusPocus
 
 
-Set up python3 in the py3env virtual environment for running hocuspocus:
+Set up a python3 virtual environment for running hocuspocus:
  cd /opt/HocusPocus
  sudo -u hocuspocus virtualenv -p /usr/bin/python3 py3env
 
