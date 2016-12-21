@@ -1,12 +1,8 @@
 Here's a page for storing info on the hocuspocus door controller software
 
 From scratch, login as 'debian' user and do this:
-
-### Installation
-
+== Installation ==
 Add a hocuspocus user to run the service, download software, configure permissions for hocuspocus user.
-
----
  adduser hocuspocus
  sudo apt-get install build-essentials python3 python3-dev virtualenv
  cd /opt
@@ -14,7 +10,7 @@ Add a hocuspocus user to run the service, download software, configure permissio
  cd HocusPocus
  sudo git clone git://github.com/adafruit/adafruit-beaglebone-io-python.git
  sudo chown -R hocuspocus:hocuspocus /opt/HocusPocus
----
+
 
 Set up python3 in the py3env virtual environment for running hocuspocus:
  cd /opt/HocusPocus
