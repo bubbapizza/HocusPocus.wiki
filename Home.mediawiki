@@ -26,7 +26,7 @@ Install the latest version of the Adafruit_BBIO libarary and the hocuspocus soft
 
 Add udev rules for gpio pins so the 'hocuspocus' user can control them:
  cd /opt/HocusPocus/udev 
- sudo cp 10-abracadabra.rules /etc/udev/rules.d
+ sudo cp 10-abracadabra.rules 99-hocuspocus.rules /etc/udev/rules.d
  udevadm control --reload-rules
 
 fix permissions on gpio sysfs so hocuspocus user can export gpio pins.  BIG NOTE: if you reboot the beaglebone YOU MUST FIX THE PERMISSIONS AGAIN!!!
