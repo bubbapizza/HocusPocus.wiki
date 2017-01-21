@@ -44,3 +44,25 @@ Start up the door controller service as the 'hocuspocus' user:
 === Open the door ===
 Now the door controller is running.  We have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'hocuspocus', then run the following command to open the door:
  kill -USR1 `cat /tmp/door_controller.pid`
+
+== Wifi Config ==
+To turn the beaglebone into a hotspot, we have to install hostapd and configure the wireless NIC
+
+First, configure the NIC interface by adding this to <tt>/etc/network/interfaces</tt>
+ # Enable wifi
+ allow-hotplug <wlanXX>
+ iface <wlanXX> inet static
+      address 192.168.9.1
+      netmask 255.255.255.0
+
+Next, we need to make sure that hostapd doesn't start until the wifi NIC has started and make sure that the service restarts automatically if it crashes or anything weird happens.  To do this, we add the following files:
+
+<tt>/etc/systemd/system/hostapd.service.d/requiresdevice.conf</tt>:
+ [Unit]
+ BindsTo=sys-subsystem-net-devices-<wlanXX>.device
+ After=sys-subsystem-net-devices-<wlanXX>.device
+
+<tt>/etc/systemd/system/hostapd.service.d/restart.conf</tt>:
+ [Service]
+ Restart=on-failure
+ RestartSec=15
