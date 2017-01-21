@@ -35,9 +35,11 @@ fix permissions on gpio sysfs so hocuspocus user can export gpio pins.  BIG NOTE
  sudo chgrp hocuspocus /sys/class/gpio/*export
  sudo chmod g+w /sys/class/gpio/*export
 
-for best practices, the pid file needs to go under /var/run.  We need to make a special folder w/ permissions for the hocuspocus user:
+for best practices, the pid file needs to go under /var/run and log files go under /var/log.  We need to make special folders w/ permissions for the hocuspocus user:
  sudo mkdir /var/run/hocuspocus
  sudo chown hocuspocus:hocuspocus /var/run/hocuspocus
+ sudo mkdir /var/log/hocuspocus
+ sudo chown hocuspocus:hocuspocus /var/log/hocuspocus
 
 === Start service ===
 Start up the door controller service as the 'hocuspocus' user:
