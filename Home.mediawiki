@@ -52,16 +52,3 @@ Now the door controller is running.  We have to send a USR1 signal to it in orde
  sudo -u hocuspocus kill -USR1 `cat /var/run/hocuspocus/hocuspocus.pid`
 
 
-== Wifi Config ==
-To turn the beaglebone into a hotspot, we have to install hostapd and configure the wireless NIC
-
-First, configure the NIC interface by adding this to <tt>/etc/network/interfaces</tt>
- # Enable wifi
- allow-hotplug <wlanXX>
- iface <wlanXX> inet static
-      address 192.168.9.1
-      netmask 255.255.255.0
-
-Next, we need to make sure that hostapd doesn't start until the wifi NIC has started and make sure that the service restarts automatically if it crashes or anything weird happens.  To do this, we add some systemd rules for the hostapd service:
- cd /opt/HocusPocus/config_files/systemd
- sudo cp -av hostapd.service.d /etc/systemd/system
