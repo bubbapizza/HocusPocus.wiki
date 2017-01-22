@@ -25,15 +25,11 @@ Install the latest version of the Adafruit_BBIO libarary and the hocuspocus soft
 
 
 Add udev rules for gpio pins so the 'hocuspocus' user can control them:
- cd /opt/HocusPocus/udev 
+ cd /opt/HocusPocus/config_files/udev 
  sudo cp 10-abracadabra.rules 99-hocuspocus.rules /etc/udev/rules.d
+ sudo cp abracadabra-udev.sh /usr/local/bin
+ sudo cp hocuspocus-udev.sh /usr/local/bin
  udevadm control --reload-rules
-
-fix permissions on gpio sysfs so hocuspocus user can export gpio pins.  BIG NOTE: if you reboot the beaglebone YOU MUST FIX THE PERMISSIONS AGAIN!!!
- sudo chgrp hocuspocus /sys/class/gpio
- sudo chmod g+rwx /sys/class/gpio
- sudo chgrp hocuspocus /sys/class/gpio/*export
- sudo chmod g+w /sys/class/gpio/*export
 
 for best practices, the pid file needs to go under /var/run and log files go under /var/log.  We need to make special folders w/ permissions for the hocuspocus user:
  sudo mkdir /var/run/hocuspocus
@@ -41,14 +37,20 @@ for best practices, the pid file needs to go under /var/run and log files go und
  sudo mkdir /var/log/hocuspocus
  sudo chown hocuspocus:hocuspocus /var/log/hocuspocus
 
+Finally, create a systemd service for the hocuspocus service
+ cd /opt/HocusPocus/config_files/systemd
+ sudo cp hocuspocus.service /etc/systemd/system
+ sudo systemctl daemon-reload
+ 
 === Start service ===
-Start up the door controller service as the 'hocuspocus' user:
- sudo -u hocuspocus /opt/HocusPocus/py3env/bin/python /opt/HocusPocus/hocuspocus/run.py /opt/HocusPocus/hocuspocus/door.ini
+Now you should be able to start up the door controller service:
+ sudo systemctl start hocuspocus
 
 
 === Open the door ===
 Now the door controller is running.  We have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'hocuspocus', then run the following command to open the door:
  sudo -u hocuspocus kill -USR1 `cat /var/run/hocuspocus/hocuspocus.pid`
+
 
 == Wifi Config ==
 To turn the beaglebone into a hotspot, we have to install hostapd and configure the wireless NIC
@@ -60,14 +62,6 @@ First, configure the NIC interface by adding this to <tt>/etc/network/interfaces
       address 192.168.9.1
       netmask 255.255.255.0
 
-Next, we need to make sure that hostapd doesn't start until the wifi NIC has started and make sure that the service restarts automatically if it crashes or anything weird happens.  To do this, we add the following files:
-
-<tt>/etc/systemd/system/hostapd.service.d/requiresdevice.conf</tt>:
- [Unit]
- BindsTo=sys-subsystem-net-devices-<wlanXX>.device
- After=sys-subsystem-net-devices-<wlanXX>.device
-
-<tt>/etc/systemd/system/hostapd.service.d/restart.conf</tt>:
- [Service]
- Restart=on-failure
- RestartSec=15
+Next, we need to make sure that hostapd doesn't start until the wifi NIC has started and make sure that the service restarts automatically if it crashes or anything weird happens.  To do this, we add some systemd rules for the hostapd service:
+ cd /opt/HocusPocus/config_files/systemd
+ sudo cp -av hostapd.service.d /etc/systemd/system
