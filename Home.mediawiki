@@ -1,6 +1,11 @@
 Here's a page for storing info on the hocuspocus door controller software
 
-From scratch, login as 'debian' user and do this:
+From scratch, download the latest beaglebone iot distro, flash it, then login as 'debian' user and do this:
+== De-bloat Beaglebone ==
+ apt-get update
+ apt-get upgrade
+ apt-get purge apache2 apache2-bin apache2-data apache2-utils
+
 == Installation ==
 To start off with, we need to create a hocuspocus user to run the service.  Then we download the software and give the hocuspocus user permissions to run the software.
  adduser hocuspocus
