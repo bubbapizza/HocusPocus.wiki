@@ -4,7 +4,20 @@ From scratch, download the latest beaglebone iot distro, flash it, then login as
 == De-bloat Beaglebone ==
  apt-get update
  apt-get upgrade
+
+Remove apache
  apt-get purge apache2 apache2-bin apache2-data apache2-utils
+
+Remove cloud9
+ sudo systemctl stop cloud9.service            #stop working copy
+ sudo systemctl stop cloud9.socket             #stop working copy
+ sudo systemctl disable cloud9.service         #disable autorun
+ sudo systemctl disable cloud9.socket          #disable autorun
+ sudo rm -rf /var/lib/cloud9                   #installed binaries and such
+ sudo rm -rf /opt/cloud9                       #source download and build directory
+ sudo rm /etc/default/cloud9                   #environment variables
+ sudo rm /lib/systemd/system/cloud9.*          #systemd scripts
+ sudo systemctl daemon-reload                  #restart/reload systemctl deamon
 
 == Installation ==
 To start off with, we need to create a hocuspocus user to run the service.  Then we download the software and give the hocuspocus user permissions to run the software.
