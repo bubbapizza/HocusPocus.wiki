@@ -11,13 +11,7 @@ Remove apache
 Remove cloud9
  sudo systemctl stop cloud9.service            
  sudo systemctl stop cloud9.socket             
- sudo systemctl disable cloud9.service         
- sudo systemctl disable cloud9.socket          
- sudo rm -rf /var/lib/cloud9                   
- sudo rm -rf /opt/cloud9                       
- sudo rm /etc/default/cloud9                   
- sudo rm /lib/systemd/system/cloud9.*          
- sudo systemctl daemon-reload                  
+            
 
 == Installation ==
 To start off with, we need to create a hocuspocus user to run the service.  Then we download the software and give the hocuspocus user permissions to run the software.
