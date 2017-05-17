@@ -1,7 +1,16 @@
 Here's a page for storing info on the hocuspocus door controller software
 
-From scratch, download the latest beaglebone iot distro, flash it, then login as 'debian' user and do this:
+
+== Fresh install ==
+From scratch, download the latest beaglebone iot distro, from https://beagleboard.org/latest-images.  Flash it to an SD card, edit the /boot/uEnv.txt file then uncomment the following line at the bottom:
+
+ cmdline=init=/opt/scripts/tools/eMMC/init-eMMC-flasher-v3.sh 
+
+After that, put the SD card in the BBB, reboot and after a while, it will shutdown and you can take the card out.  Your BBB has now been flashed w/ the latest iot version of debian.
+
+
 == De-bloat Beaglebone ==
+Next, we have to strip down the iot distro some more.  So, ssh to the BBB, login as the 'debian' user and do this:
  apt-get update
  apt-get upgrade
 
