@@ -9,7 +9,7 @@ Remove apache
  apt-get purge apache2 apache2-bin apache2-data apache2-utils
 
 Remove cloud9
- github your wiki is shit
+ github your mediawiki emulation is shit
  sudo systemctl stop cloud9.service            #stop working copy
  sudo systemctl stop cloud9.socket             #stop working copy
  sudo systemctl disable cloud9.service         #disable autorun
