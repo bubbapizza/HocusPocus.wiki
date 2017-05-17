@@ -5,8 +5,8 @@ From scratch, download the latest beaglebone iot distro, flash it, then login as
  apt-get update
  apt-get upgrade
 
-Remove apache
- apt-get purge apache2 apache2-bin apache2-data apache2-utils
+Remove apache and avahi
+ apt-get purge apache2 apache2-bin apache2-data apache2-utils avahi-daemon
 
 Remove cloud9
  github your mediawiki emulation is shit
