@@ -77,14 +77,10 @@ cd /opt/HocusPocus/config_files/systemd
 
 sudo cp hocuspocus.service /etc/systemd/system
 
+Reboot the BBB for everything to take effect. 
 
-sudo systemctl daemon-reload
-
- 
 === Start service ===
-Reboot the BBB
-
-Now you should be able to start up the door controller service:
+After rebooting you should, in theory, be able to start up the door controller service:
  sudo systemctl start hocuspocus
 
 
