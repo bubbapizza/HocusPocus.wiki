@@ -20,6 +20,15 @@ Remove cloud9
  sudo rm /lib/systemd/system/cloud9.*          #systemd scripts
  sudo systemctl daemon-reload                  #restart/reload systemctl deamon
 
+ sudo systemctl stop bonescript-autorun.service        #stop currently running copy
+ sudo systemctl stop bonescript.service
+ sudo systemctl stop bonescript.socket
+ sudo systemctl disable bonescript-autorun.service     #purge autorun scripts
+ sudo systemctl disable bonescript.service
+ sudo systemctl disable bonescript.socket
+ sudo rm /lib/systemd/system/bonescript*               #startup scripts
+ sudo rm -rf /usr/local/lib/node_modules/bonescript    #binaries
+ sudo systemctl daemon-reload                          #restart/reload systemctl deamon
 
 == Installation ==
 To start off with, we need to create a hocuspocus user to run the service.  Then we download the software and give the hocuspocus user permissions to run the software.
