@@ -66,11 +66,7 @@ for best practices, the pid file needs to go under /var/run and log files go und
  sudo chown hocuspocus:hocuspocus /var/run/hocuspocus
  sudo mkdir /var/log/hocuspocus
  sudo chown hocuspocus:hocuspocus /var/log/hocuspocus
- Fucking hell github's mediawiki emulation is garbage
- Finally, create a systemd service for the hocuspocus service
- cd /opt/HocusPocus/config_files/systemd
- sudo cp hocuspocus.service /etc/systemd/system
- sudo systemctl daemon-reload
+
  
 === Start service ===
 Now you should be able to start up the door controller service:
