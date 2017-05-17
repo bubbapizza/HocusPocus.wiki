@@ -62,6 +62,7 @@ Add udev rules for gpio pins so the 'hocuspocus' user can control them:
  sudo udevadm control --reload-rules
 
 for best practices, the pid file needs to go under /var/run and log files go under /var/log.  We need to make special folders w/ permissions for the hocuspocus user:
+ cd /opt/HocusPocus/config_files/tmpfiles.d
  sudo cp hocuspocus.conf /usr/lib/tmpfiles.d/ # Need this so /var/run/hocuspocus gets created at bootup
  sudo mkdir /var/log/hocuspocus
  sudo chown hocuspocus:hocuspocus /var/log/hocuspocus
