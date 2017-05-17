@@ -1,4 +1,6 @@
-Here's a page for storing info on the hocuspocus door controller software
+This page has instructions on how get a Beaglebone Black with an Abracadabra door controller cape up and running with the HocusPocus service.  
+
+The HocusPocus service opens the door when it receives a plain old USR1 kernel signal sent from either the root user or a regular user named 'hocuspocus'.
 
 
 == Fresh install ==
