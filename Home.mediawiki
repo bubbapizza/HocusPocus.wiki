@@ -70,12 +70,8 @@ for best practices, the pid file needs to go under /var/run/hocuspocus and log f
 FUCKING HELL GITHUB'S MEDIAWIKI EMULATION IS GARBAGE!!!!!!!!
 
 Finally, create a systemd service for the hocuspocus service
-
-
-cd /opt/HocusPocus/config_files/systemd
-
-sudo cp hocuspocus.service /etc/systemd/system
-
+ cd /opt/HocusPocus/config_files/systemd
+ sudo cp hocuspocus.service /etc/systemd/system
  mkdir /var/lib/hocuspocus
  chmod -R hocuspocus:hocuspocus /var/lib/hocuspocus
 Reboot the BBB for everything to take effect. 
