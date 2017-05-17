@@ -20,6 +20,7 @@ Remove cloud9
  sudo rm /lib/systemd/system/cloud9.*          #systemd scripts
  sudo systemctl daemon-reload                  #restart/reload systemctl deamon
 
+Remove Bonescript
  sudo systemctl stop bonescript-autorun.service        #stop currently running copy
  sudo systemctl stop bonescript.service
  sudo systemctl stop bonescript.socket
