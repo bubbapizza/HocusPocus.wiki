@@ -10,8 +10,7 @@ Remove apache
 
 
 Remove cloud9
- sudo systemctl stop cloud9.service            
- sudo systemctl stop cloud9.socket             
+ github shitty wiki    
             
 
 == Installation ==
