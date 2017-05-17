@@ -72,7 +72,7 @@ FUCKING HELL GITHUB'S MEDIAWIKI EMULATION IS GARBAGE!!!!!!!!
 Finally, create a systemd service for the hocuspocus service
  cd /opt/HocusPocus/config_files/systemd
  sudo cp hocuspocus.service /etc/systemd/system
- mkdir /var/lib/hocuspocus
+ mkdir /var/lib/hocuspocus  # this is the working directory
  chmod -R hocuspocus:hocuspocus /var/lib/hocuspocus
 Reboot the BBB for everything to take effect. 
 
