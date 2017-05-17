@@ -75,9 +75,10 @@ Finally, create a systemd service for the hocuspocus service
  sudo systemctl enable hocuspocus    # enable hocuspocus so it starts on reboot
  mkdir /var/lib/hocuspocus  # this is the working directory
  chmod -R hocuspocus:hocuspocus /var/lib/hocuspocus
+
+=== Reboot and check service ===
 Reboot the BBB for all the above configuration to take effect. 
 
-=== Start service ===
 After rebooting you should, in theory, have a running door controller service.  Check it by running:
  sudo systemctl status hocuspocus
 
