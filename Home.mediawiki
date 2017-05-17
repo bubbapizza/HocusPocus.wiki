@@ -85,7 +85,7 @@ After rebooting you should, in theory, have a running door controller service.  
 
 You should see something like this:
  ● hocuspocus.service - HocusPocus door controller service
-    Loaded: loaded (/etc/systemd/system/hocuspocus.service; disabled; vendor preset: enabled)
+    Loaded: loaded (/etc/systemd/system/hocuspocus.service; enabled; vendor preset: enabled)
     Active: active (running) since Sat 2016-05-21 22:32:29 UTC; 8s ago
   Main PID: 2230 (python)
     CGroup: /system.slice/hocuspocus.service
