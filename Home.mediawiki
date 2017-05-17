@@ -75,7 +75,7 @@ Finally, create a systemd service for the hocuspocus service
  mkdir /var/lib/hocuspocus
  chmod -R hocuspocus:hocuspocus /var/lib/hocuspocus
 Reboot the BBB for everything to take effect. 
- blah
+ 
 === Start service ===
 After rebooting you should, in theory, be able to start up the door controller service:
  sudo systemctl start hocuspocus
