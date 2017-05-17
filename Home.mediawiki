@@ -83,6 +83,14 @@ Reboot the BBB for all the above configuration to take effect.
 After rebooting you should, in theory, have a running door controller service.  Check it by running:
  sudo systemctl status hocuspocus
 
+You should see something like this:
+ ● hocuspocus.service - HocusPocus door controller service
+    Loaded: loaded (/etc/systemd/system/hocuspocus.service; disabled; vendor preset: enabled)
+    Active: active (running) since Sat 2016-05-21 22:32:29 UTC; 8s ago
+  Main PID: 2230 (python)
+    CGroup: /system.slice/hocuspocus.service
+            └─2230 /opt/HocusPocus/py3env/bin/python /opt/HocusPocus/hocuspocus/run.py /opt/HocusPocus/hocuspocus/door.ini
+
 
 === Open the door ===
 Now the door controller is running.  We have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'hocuspocus', then run the following command to open the door:
