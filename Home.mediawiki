@@ -90,7 +90,6 @@ Finally, create a systemd service for the hocuspocus service
  sudo mkdir /var/lib/hocuspocus  # this is the working directory
  sudo chown -R hocuspocus:hocuspocus /var/lib/hocuspocus
 
-dff
 === Reboot and check service ===
 Reboot the BBB for all the above configuration to take effect. 
 
@@ -105,14 +104,16 @@ You should see something like this:
     CGroup: /system.slice/hocuspocus.service
             └─2230 /opt/HocusPocus/py3env/bin/python /opt/HocusPocus/hocuspocus/run.py /opt/HocusPocus/hocuspocus/door.ini
 
+
+=== Open the door ===
+Now the door controller is running.  We have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'hocuspocus', then run the following command to open the door:
+ sudo -u hocuspocus kill -USR1 `cat /var/run/hocuspocus/hocuspocus.pid`
+
+
 === Troubleshooting ===
 If the service doesn't start, usually it has something to do with gpio pin permissions.  Double check and make sure all the udev scripts are correct.  
 
 Also, if everything looks ok, then try starting the hocuspocus service as the root user by running:
  sudo /opt/HocusPocus/py3env/bin/python /opt/HocusPocus/hocuspocus/run.py /opt/HocusPocus/hocuspocus/door.ini
-
-=== Open the door ===
-Now the door controller is running.  We have to send a USR1 signal to it in order to open the door.  Open a 2nd ssh session to the BB and login as either 'root' or 'hocuspocus', then run the following command to open the door:
- sudo -u hocuspocus kill -USR1 `cat /var/run/hocuspocus/hocuspocus.pid`
 
 
