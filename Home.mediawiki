@@ -81,8 +81,6 @@ for best practices, the pid file needs to go under /var/run/hocuspocus and log f
  sudo mkdir /var/log/hocuspocus
  sudo chown hocuspocus:hocuspocus /var/log/hocuspocus
 
-FUCKING HELL GITHUB'S MEDIAWIKI EMULATION IS GARBAGE!!!!!!!!
-
 Finally, create a systemd service for the hocuspocus service
  cd /opt/HocusPocus/config_files/systemd
  sudo cp hocuspocus.service /etc/systemd/system
@@ -113,7 +111,7 @@ Now the door controller is running.  We have to send a USR1 signal to it in orde
 === Troubleshooting ===
 If the service doesn't start, usually it has something to do with gpio pin permissions.  Double check and make sure all the udev scripts are correct.  
 
-Also, if everything looks ok, then try starting the hocuspocus service as the root user by running:
+Also, if everything looks ok, then try manually starting the hocuspocus service as the root user by running:
  sudo /opt/HocusPocus/py3env/bin/python /opt/HocusPocus/hocuspocus/run.py /opt/HocusPocus/hocuspocus/door.ini
 
 
