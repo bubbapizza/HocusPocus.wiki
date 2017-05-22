@@ -13,11 +13,11 @@ After that, put the SD card in the BBB, reboot and after a while, it will shutdo
 
 == De-bloat Beaglebone ==
 Next, we have to strip down the iot distro some more.  So, ssh to the BBB, login as the 'debian' user and do this:
- apt-get update
- apt-get upgrade
+ sudo apt-get update
+ sudo apt-get upgrade
 
 Remove apache and avahi
- apt-get purge apache2 apache2-bin apache2-data apache2-utils avahi-daemon
+ sudo apt-get purge apache2 apache2-bin apache2-data apache2-utils avahi-daemon
 
 Remove cloud9
  github your mediawiki emulation is shit
