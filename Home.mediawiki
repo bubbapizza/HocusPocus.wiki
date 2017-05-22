@@ -44,7 +44,8 @@ Remove Bonescript
 
 == Installation ==
 To start off with, we need to create a hocuspocus user to run the service.  Then we download the software and give the hocuspocus user permissions to run the software.
- sudo adduser hocuspocus
+ sudo useradd -M --shell /bin/false hocuspocus
+ sudo usermod -L hocuspocus
  sudo apt-get install python3-dev virtualenv
  cd /opt
  sudo git clone https://github.com/bubbapizza/HocusPocus.git
