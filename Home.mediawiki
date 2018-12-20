@@ -67,6 +67,7 @@ Install the latest version of the Adafruit_BBIO libarary and the hocuspocus soft
 
 
 Remove the beaglebone distro's udev rules for gpio pins and add udev rules for just the abracadabra cape's gpio pins.  This makes it so the 'hocuspocus' user can control them:
+
  sudo rm /etc/udev/rules.d/80-gpio-noroot.rules /etc/udev/rules.d/81-pwm-noroot.rules /etc/udev/rules.d/82-gpio-config-pin.rules
  cd /opt/HocusPocus/config_files/udev 
  sudo cp 10-abracadabra.rules 99-hocuspocus.rules /etc/udev/rules.d
