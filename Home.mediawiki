@@ -74,10 +74,9 @@ Remove the beaglebone distro's udev rules for gpio pins and add udev rules for j
  cd /opt/HocusPocus/config_files/udev 
  sudo cp 10-abracadabra.rules 99-hocuspocus.rules /etc/udev/rules.d
  sudo cp abracadabra-udev.sh /usr/local/bin
- sudo cp hocuspocus-udev.sh /usr/local/bin
-^
- 
+ sudo cp hocuspocus-udev.sh /usr/local/bin 
  sudo udevadm control --reload-rules  # this is how you reload udev rules
+^
 
 for best practices, the pid file needs to go under /var/run/hocuspocus and log files go under /var/log/hocuspocus.  We need to make special folders w/ permissions for the hocuspocus user:
  cd /opt/HocusPocus/config_files/tmpfiles.d
